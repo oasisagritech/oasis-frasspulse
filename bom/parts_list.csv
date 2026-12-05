@@ -1,0 +1,7 @@
+id,part,qty,notes,price_usd
+01,Raspberry Pi Zero 2 W or similar,1,logger,
+02,Waterproof temperature probe (e.g. DS18B20 type),1,check it tolerates the bin conditions,
+03,Ammonia gas sensor,1,type not chosen; needs calibration,
+04,Real-time clock module,1,so timestamps survive power loss,
+05,Power supply / battery pack,1,size to the logging interval,
+06,Enclosure, IP-rated,1,keep electronics out of the bin air,

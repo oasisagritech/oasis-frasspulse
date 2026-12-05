@@ -1,0 +1,21 @@
+# FrassPulse
+
+FrassPulse logs the temperature inside a bin of black soldier fly frass (or compost) and the ammonia in the air above it, so a farmer can see when a bin is running hot or giving off a lot of ammonia.
+
+**Stage: research prototype. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
+
+## Contents
+- `src/frasspulse/core.py` - the calculation
+- `src/frasspulse/export.py` - writes the shared Oasis export format (checked by [oasis-discovery](https://github.com/oasisagritech/oasis-discovery))
+- `bom/parts_list.csv` - parts, no prices yet
+- `hardware/openscad/probe_holder.scad` - editable mount, CAD drafted only
+- `hardware/wiring.md` - how the parts connect
+- `docs/FIELD_PROTOCOL.md` - how to run a first honest test
+- `tests/` - `pytest -q`
+
+## Known limits
+- Alert thresholds in `core.py` are placeholders to be set from your own bins, not published limits.
+- The ammonia sensor type is not chosen; electrochemical and semiconductor sensors drift and need calibration against a reference.
+- Nothing here says what temperature or ammonia level is good for the larvae or the product.
+
+MIT licence. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
