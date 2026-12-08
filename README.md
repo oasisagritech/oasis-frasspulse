@@ -19,7 +19,7 @@ FrassPulse logs the temperature inside a bin of black soldier fly frass (or comp
 - The ammonia sensor type is not chosen; electrochemical and semiconductor sensors drift and need calibration against a reference.
 - Nothing here says what temperature or ammonia level is good for the larvae or the product.
 
-MIT licence. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
+Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
 
 ## Cite
 Haddad H. (2026). FrassPulse v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24876738
