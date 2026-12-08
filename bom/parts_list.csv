@@ -4,4 +4,4 @@ id,part,qty,notes,price_usd
 03,Ammonia gas sensor,1,type not chosen; needs calibration,
 04,Real-time clock module,1,so timestamps survive power loss,
 05,Power supply / battery pack,1,size to the logging interval,
-06,Enclosure, IP-rated,1,keep electronics out of the bin air,
+06,Enclosure (IP-rated),1,keep electronics out of the bin air,
