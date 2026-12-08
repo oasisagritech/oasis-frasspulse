@@ -22,7 +22,7 @@ Error of each summary value, 300 simulated bin-weeks ("share" values in percenta
 | --- | --- | --- | --- |
 | Probe at mid-depth, placed exactly | 0.6 / 2.1 | 0% | 0.1 / 0.5 (perfect NH₃ sensor) |
 | Mid-depth, probe reinserted after each turning (±3 cm) | 2.8 / 7.5 | 0% | — |
-| Same, and 1 read in 2,000 returns 85 °C | 2.8 / 7.5 | **39%** | — |
+| Same, and 1 read in 2,000 returns 85 °C | 2.8 / 7.5 | 0% (was **39%** before the fix below) | — |
 | Electrochemical NH₃ cell, ±10% | — | — | 1.5 / 4.3 |
 | Electrochemical NH₃ cell, ±10%, losing 2%/day | — | — | 3.0 / 11.5 |
 | Metal-oxide NH₃ sensor calibrated in clean air (×0.6–×1.6 in bin air) | — | — | **6.9 / 26.8** |
@@ -48,8 +48,10 @@ Field protocol step 5 (probe versus hand thermometer twice a day), share of chec
 3. **Drop the DS18B20's 85 °C power-on value before summarising.** The sensor returns exactly
    85.0 °C when it resets mid-reading (a brown-out or a long, noisy cable). One such read becomes the
    bin's "maximum" and counts as hot. At an assumed 1 read in 2,000, 39% of bin-weeks reported a
-   maximum 5 °C or more too high. The logger should discard 85.0 °C reads, and read a second time
-   to confirm one; `summarise` does not do this yet.
+   maximum 5 °C or more too high. **Fixed:** `summarise` now leaves 85.0 °C reads out of the
+   temperature values and reports how many it dropped (`power_on_reads_dropped`); with the fix,
+   no bin-week was 5 °C off. The field protocol now also sets mid-depth with the holder's stop
+   and a 2 °C tolerance (findings 1 and 2).
 4. **Choose an electrochemical ammonia cell, not a metal-oxide (MQ-type) sensor.** Metal-oxide
    sensors calibrated in clean air respond differently in warm, near-saturated bin air; with an
    assumed ×0.6 to ×1.6 error, the share of time above 25 ppm was off by 27 points or more in one

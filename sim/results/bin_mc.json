@@ -130,7 +130,7 @@
       },
       "errors": {
         "share_above_hot_c": {
-          "mean_abs_error": 2.8204365079365075,
+          "mean_abs_error": 2.791898140881902,
           "p90_abs_error": 7.470238095238103,
           "share_of_bins_off_by_5_or_more": 0.13666666666666666
         },
@@ -140,9 +140,9 @@
           "share_of_bins_off_by_5_or_more": 0.0
         },
         "max_core_temp_c": {
-          "mean_abs_error": 11.542927920123267,
-          "p90_abs_error": 33.53355983417837,
-          "share_of_bins_off_by_5_or_more": 0.38666666666666666
+          "mean_abs_error": 0.6190341456663785,
+          "p90_abs_error": 1.4889419804784492,
+          "share_of_bins_off_by_5_or_more": 0.0
         },
         "max_nh3_ppm": {
           "mean_abs_error": 0.4863156539638814,

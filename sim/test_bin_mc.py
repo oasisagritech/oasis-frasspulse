@@ -27,11 +27,11 @@ def test_reinserting_the_probe_after_turning_adds_error():
     assert moved["share_above_hot_c"]["mean_abs_error"] > 1.5 * exact["share_above_hot_c"]["mean_abs_error"]
 
 
-def test_one_85c_power_on_read_becomes_the_bin_maximum():
+def test_85c_power_on_reads_no_longer_reach_the_summary():
     s = summarise([55.0, 56.0, 85.0, 57.0], [5, 5, 5, 5])
-    assert s["max_core_temp_c"] == 85.0 and s["share_above_hot_c"] == 0.25
-    r = run("mid-depth, 1 read in 2000 returns 85 °C")
-    assert r["max_core_temp_c"]["share_of_bins_off_by_5_or_more"] > 0.2
+    assert s["max_core_temp_c"] == 57.0 and s["share_above_hot_c"] == 0.0
+    glitchy = run("mid-depth, 1 read in 2000 returns 85 °C")
+    assert glitchy["max_core_temp_c"]["share_of_bins_off_by_5_or_more"] < 0.02
 
 
 def test_metal_oxide_ammonia_sensor_is_much_worse_than_an_electrochemical_cell():
