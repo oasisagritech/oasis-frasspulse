@@ -12,6 +12,7 @@ FrassPulse logs the temperature inside a bin of black soldier fly frass (or comp
 - `hardware/wiring.md` - how the parts connect
 - `docs/FIELD_PROTOCOL.md` - how to run a first honest test
 - `tests/` - `pytest -q`
+- `sim/` - virtual build: a simulated bin run through the summary, with findings (`sim/README.md`)
 
 ## Known limits
 - Alert thresholds in `core.py` are placeholders to be set from your own bins, not published limits.

@@ -1,0 +1,297 @@
+{
+  "note": "Predicted from assumed bin behaviour and sensor errors; not measured.",
+  "runs": 300,
+  "seed": 20261208,
+  "kit_defaults": {
+    "hot_c": 60.0,
+    "nh3_high_ppm": 25.0
+  },
+  "settings": {
+    "probe at mid-depth (20 cm), placed exactly": {
+      "logger": {
+        "depth_cm": 20.0,
+        "depth_sd_cm": 0.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0,
+        "nh3_gain_range": [
+          1.0,
+          1.0
+        ],
+        "nh3_drift_per_day": 0.0,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 0.6408730158730157,
+          "p90_abs_error": 2.0833333333333264,
+          "share_of_bins_off_by_5_or_more": 0.03333333333333333
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 0.12301587301587304,
+          "p90_abs_error": 0.49603174603174427,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 0.2471946567410347,
+          "p90_abs_error": 0.45271682642944244,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 0.4863156539638814,
+          "p90_abs_error": 0.907616868346976,
+          "share_of_bins_off_by_5_or_more": 0.0
+        }
+      }
+    },
+    "probe at mid-depth, reinserted after turning (\u00b13 cm)": {
+      "logger": {
+        "depth_cm": 20.0,
+        "depth_sd_cm": 3.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0,
+        "nh3_gain_range": [
+          1.0,
+          1.0
+        ],
+        "nh3_drift_per_day": 0.0,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 2.7910052910052907,
+          "p90_abs_error": 7.470238095238103,
+          "share_of_bins_off_by_5_or_more": 0.13666666666666666
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 0.12301587301587304,
+          "p90_abs_error": 0.49603174603174427,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 0.6175758123330451,
+          "p90_abs_error": 1.4889419804784492,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 0.4863156539638814,
+          "p90_abs_error": 0.907616868346976,
+          "share_of_bins_off_by_5_or_more": 0.0
+        }
+      }
+    },
+    "probe at 10 cm, reinserted after turning (\u00b13 cm)": {
+      "logger": {
+        "depth_cm": 10.0,
+        "depth_sd_cm": 3.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0,
+        "nh3_gain_range": [
+          1.0,
+          1.0
+        ],
+        "nh3_drift_per_day": 0.0,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 1.296626984126984,
+          "p90_abs_error": 0.0,
+          "share_of_bins_off_by_5_or_more": 0.043333333333333335
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 0.12301587301587304,
+          "p90_abs_error": 0.49603174603174427,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 2.8437892821342703,
+          "p90_abs_error": 6.17310914988912,
+          "share_of_bins_off_by_5_or_more": 0.17666666666666667
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 0.4863156539638814,
+          "p90_abs_error": 0.907616868346976,
+          "share_of_bins_off_by_5_or_more": 0.0
+        }
+      }
+    },
+    "mid-depth, 1 read in 2000 returns 85 \u00b0C": {
+      "logger": {
+        "depth_cm": 20.0,
+        "depth_sd_cm": 3.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0005,
+        "nh3_gain_range": [
+          1.0,
+          1.0
+        ],
+        "nh3_drift_per_day": 0.0,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 2.8204365079365075,
+          "p90_abs_error": 7.470238095238103,
+          "share_of_bins_off_by_5_or_more": 0.13666666666666666
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 0.12301587301587304,
+          "p90_abs_error": 0.49603174603174427,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 11.542927920123267,
+          "p90_abs_error": 33.53355983417837,
+          "share_of_bins_off_by_5_or_more": 0.38666666666666666
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 0.4863156539638814,
+          "p90_abs_error": 0.907616868346976,
+          "share_of_bins_off_by_5_or_more": 0.0
+        }
+      }
+    },
+    "electrochemical NH3 cell, \u00b110%, no drift": {
+      "logger": {
+        "depth_cm": 20.0,
+        "depth_sd_cm": 3.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0,
+        "nh3_gain_range": [
+          0.9,
+          1.1
+        ],
+        "nh3_drift_per_day": 0.0,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 2.7910052910052907,
+          "p90_abs_error": 7.470238095238103,
+          "share_of_bins_off_by_5_or_more": 0.13666666666666666
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 1.4702380952380951,
+          "p90_abs_error": 4.275793650793654,
+          "share_of_bins_off_by_5_or_more": 0.08333333333333333
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 0.6175758123330451,
+          "p90_abs_error": 1.4889419804784492,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 1.3002311864485478,
+          "p90_abs_error": 2.9435035306087958,
+          "share_of_bins_off_by_5_or_more": 0.023333333333333334
+        }
+      }
+    },
+    "electrochemical NH3 cell, \u00b110%, -2%/day drift": {
+      "logger": {
+        "depth_cm": 20.0,
+        "depth_sd_cm": 3.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0,
+        "nh3_gain_range": [
+          0.9,
+          1.1
+        ],
+        "nh3_drift_per_day": 0.02,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 2.7910052910052907,
+          "p90_abs_error": 7.470238095238103,
+          "share_of_bins_off_by_5_or_more": 0.13666666666666666
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 3.0188492063492065,
+          "p90_abs_error": 11.537698412698422,
+          "share_of_bins_off_by_5_or_more": 0.15333333333333332
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 0.6175758123330451,
+          "p90_abs_error": 1.4889419804784492,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 1.867125750856704,
+          "p90_abs_error": 4.675674154356828,
+          "share_of_bins_off_by_5_or_more": 0.07333333333333333
+        }
+      }
+    },
+    "metal-oxide NH3 sensor, clean-air calibration, x0.6-x1.6": {
+      "logger": {
+        "depth_cm": 20.0,
+        "depth_sd_cm": 3.0,
+        "temp_offset_u": 0.5,
+        "glitch_rate": 0.0,
+        "nh3_gain_range": [
+          0.6,
+          1.6
+        ],
+        "nh3_drift_per_day": 0.0,
+        "nh3_sd_ppm": 0.5
+      },
+      "errors": {
+        "share_above_hot_c": {
+          "mean_abs_error": 2.7910052910052907,
+          "p90_abs_error": 7.470238095238103,
+          "share_of_bins_off_by_5_or_more": 0.13666666666666666
+        },
+        "share_above_nh3_high": {
+          "mean_abs_error": 6.932208994708994,
+          "p90_abs_error": 26.775793650793673,
+          "share_of_bins_off_by_5_or_more": 0.22333333333333333
+        },
+        "max_core_temp_c": {
+          "mean_abs_error": 0.6175758123330451,
+          "p90_abs_error": 1.4889419804784492,
+          "share_of_bins_off_by_5_or_more": 0.0
+        },
+        "max_nh3_ppm": {
+          "mean_abs_error": 5.8386879947926555,
+          "p90_abs_error": 13.063571198053822,
+          "share_of_bins_off_by_5_or_more": 0.38666666666666666
+        }
+      }
+    }
+  },
+  "calibration_check": {
+    "20 cm, tolerance 1 C": {
+      "good_probe_flagged": 0.4114285714285714,
+      "probe_3C_off_flagged": 0.9385714285714286
+    },
+    "20 cm, tolerance 2 C": {
+      "good_probe_flagged": 0.14714285714285713,
+      "probe_3C_off_flagged": 0.7864285714285715
+    },
+    "20 cm, tolerance 3 C": {
+      "good_probe_flagged": 0.06571428571428571,
+      "probe_3C_off_flagged": 0.4735714285714286
+    },
+    "20 cm, tolerance 4 C": {
+      "good_probe_flagged": 0.04071428571428572,
+      "probe_3C_off_flagged": 0.1957142857142857
+    },
+    "10 cm, tolerance 1 C": {
+      "good_probe_flagged": 0.8635714285714285,
+      "probe_3C_off_flagged": 0.8685714285714285
+    },
+    "10 cm, tolerance 2 C": {
+      "good_probe_flagged": 0.7221428571428572,
+      "probe_3C_off_flagged": 0.7507142857142857
+    },
+    "10 cm, tolerance 3 C": {
+      "good_probe_flagged": 0.5878571428571429,
+      "probe_3C_off_flagged": 0.6321428571428571
+    },
+    "10 cm, tolerance 4 C": {
+      "good_probe_flagged": 0.47214285714285714,
+      "probe_3C_off_flagged": 0.53
+    }
+  }
+}
