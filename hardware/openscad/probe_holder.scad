@@ -1,5 +1,5 @@
 // FrassPulse: holder that keeps the temperature probe at a set depth and the gas sensor above the surface
-// CAD drafted. Not yet rendered, sliced or printed. Check every dimension against the real part first.
+// CAD drafted. Rendered to STL; not sliced or printed. Check every dimension against the real part first.
 probe_d = 6;      // mm, probe stem diameter (measure yours)
 depth = 150;      // mm, probe length below the lid
 lid_t = 4;
