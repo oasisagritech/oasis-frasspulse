@@ -1,10 +1,10 @@
 # FrassPulse
 
-**Software prototype (TRL 3)** · Bin summary and CSV export. [Synthetic checks and limits](SOFTWARE-EVIDENCE.md). Hardware and field performance remain unverified.
+**Concept (TRL 2)** · Bin summary and CSV export: software checked on synthetic data only ([checks and limits](SOFTWARE-EVIDENCE.md)). No physical build, real data or field trial yet.
 
 FrassPulse logs the temperature inside a bin of black soldier fly frass (or compost) and the ammonia in the air above it, so a farmer can see when a bin is running hot or giving off a lot of ammonia.
 
-**Stage: research prototype. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. Physical print and fit checks are pending.
+**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
 
 ## Contents
 - `src/frasspulse/core.py` - the calculation
