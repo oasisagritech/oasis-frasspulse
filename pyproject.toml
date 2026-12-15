@@ -1,6 +1,6 @@
 [project]
 name = "oasis-frasspulse"
-version = "0.1.0"
+version = "0.2.0"
 description = "Core temperature and ammonia logging for a black soldier fly frass or compost bin."
 requires-python = ">=3.9"
 license = {text = "MIT"}

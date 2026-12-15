@@ -1,0 +1,83 @@
+$ python -m pytest -p no:cacheprovider -q -rA
+
+..........                                                               [100%]
+=================================== PASSES ====================================
+_________________________________ test_replay _________________________________
+---------------------------- Captured stdout call -----------------------------
+5 synthetic rows checked after export
+
+=========================== short test summary info ===========================
+PASSED sim/test_bin_mc.py::test_exact_placement_keeps_the_summary_close
+PASSED sim/test_bin_mc.py::test_reinserting_the_probe_after_turning_adds_error
+PASSED sim/test_bin_mc.py::test_85c_power_on_reads_no_longer_reach_the_summary
+PASSED sim/test_bin_mc.py::test_metal_oxide_ammonia_sensor_is_much_worse_than_an_electrochemical_cell
+PASSED sim/test_bin_mc.py::test_hand_thermometer_check_separates_good_and_faulty_probes_only_at_mid_depth
+PASSED sim/test_bin_mc.py::test_uses_the_kits_own_defaults
+PASSED sim/test_replay.py::test_replay
+PASSED tests/test_core.py::test_summary
+PASSED tests/test_core.py::test_bad_input
+PASSED tests/test_core.py::test_ds18b20_power_on_reads_are_dropped
+10 passed in 1.49s
+
+$ python sim/replay_export.py ../../evidence/frasspulse/synthetic-export.csv
+
+5 synthetic rows checked after export
+
+$ python sim/bin_mc.py --runs 50 --seed 20261215 --output ../../evidence/frasspulse/model.json
+
+
+probe at mid-depth (20 cm), placed exactly
+  share_above_hot_c      mean |err|   0.61   p90   1.80   bins off by >=5    2%
+  share_above_nh3_high   mean |err|   0.07   p90   0.21   bins off by >=5    0%
+  max_core_temp_c        mean |err|   0.23   p90   0.42   bins off by >=5    0%
+  max_nh3_ppm            mean |err|   0.44   p90   0.84   bins off by >=5    0%
+
+probe at mid-depth, reinserted after turning (±3 cm)
+  share_above_hot_c      mean |err|   3.12   p90   7.62   bins off by >=5   12%
+  share_above_nh3_high   mean |err|   0.07   p90   0.21   bins off by >=5    0%
+  max_core_temp_c        mean |err|   0.65   p90   1.42   bins off by >=5    0%
+  max_nh3_ppm            mean |err|   0.44   p90   0.84   bins off by >=5    0%
+
+probe at 10 cm, reinserted after turning (±3 cm)
+  share_above_hot_c      mean |err|   0.07   p90   0.00   bins off by >=5    0%
+  share_above_nh3_high   mean |err|   0.07   p90   0.21   bins off by >=5    0%
+  max_core_temp_c        mean |err|   2.82   p90   5.60   bins off by >=5   12%
+  max_nh3_ppm            mean |err|   0.44   p90   0.84   bins off by >=5    0%
+
+mid-depth, 1 read in 2000 returns 85 °C
+  share_above_hot_c      mean |err|   3.12   p90   7.67   bins off by >=5   12%
+  share_above_nh3_high   mean |err|   0.07   p90   0.21   bins off by >=5    0%
+  max_core_temp_c        mean |err|   0.65   p90   1.42   bins off by >=5    0%
+  max_nh3_ppm            mean |err|   0.44   p90   0.84   bins off by >=5    0%
+
+electrochemical NH3 cell, ±10%, no drift
+  share_above_hot_c      mean |err|   3.12   p90   7.62   bins off by >=5   12%
+  share_above_nh3_high   mean |err|   1.47   p90   5.53   bins off by >=5   12%
+  max_core_temp_c        mean |err|   0.65   p90   1.42   bins off by >=5    0%
+  max_nh3_ppm            mean |err|   1.34   p90   2.60   bins off by >=5    2%
+
+electrochemical NH3 cell, ±10%, -2%/day drift
+  share_above_hot_c      mean |err|   3.12   p90   7.62   bins off by >=5   12%
+  share_above_nh3_high   mean |err|   3.16   p90   8.91   bins off by >=5   12%
+  max_core_temp_c        mean |err|   0.65   p90   1.42   bins off by >=5    0%
+  max_nh3_ppm            mean |err|   1.52   p90   3.37   bins off by >=5    6%
+
+metal-oxide NH3 sensor, clean-air calibration, x0.6-x1.6
+  share_above_hot_c      mean |err|   3.12   p90   7.62   bins off by >=5   12%
+  share_above_nh3_high   mean |err|   8.73   p90  48.04   bins off by >=5   22%
+  max_core_temp_c        mean |err|   0.65   p90   1.42   bins off by >=5    0%
+  max_nh3_ppm            mean |err|   5.84   p90  12.31   bins off by >=5   36%
+
+probe vs hand thermometer, share of twice-daily checks flagged
+  depth   20 cm  tolerance   1 °C   good probe   38%   3 °C-off probe  100%
+  depth   20 cm  tolerance   2 °C   good probe   10%   3 °C-off probe   88%
+  depth   20 cm  tolerance   3 °C   good probe    4%   3 °C-off probe   57%
+  depth   20 cm  tolerance   4 °C   good probe    3%   3 °C-off probe   26%
+  depth   10 cm  tolerance   1 °C   good probe   87%   3 °C-off probe   91%
+  depth   10 cm  tolerance   2 °C   good probe   71%   3 °C-off probe   76%
+  depth   10 cm  tolerance   3 °C   good probe   61%   3 °C-off probe   62%
+  depth   10 cm  tolerance   4 °C   good probe   48%   3 °C-off probe   52%
+
+wrote ..\..\evidence\frasspulse\model.json
+
+Result: 10 passed
