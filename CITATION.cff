@@ -5,7 +5,7 @@ type: software
 title: 'FrassPulse: bin temperature and ammonia logging for black soldier fly frass and compost'
 abstract: A temperature probe inside a black soldier fly frass or compost bin and an ammonia gas sensor
   above it, logged offline so a farmer can see when a bin runs hot or releases a lot of ammonia. It is
-  a research prototype; nothing has been built or measured yet.
+  a concept (TRL 2); nothing has been built or measured yet.
   Version 0.2.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.
 authors:
 - given-names: Hicham
