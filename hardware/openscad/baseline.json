@@ -1,0 +1,12 @@
+{
+  "probe_holder": {
+    "volume": 6528.0,
+    "bed_area": 1223.5,
+    "overhang": 0.0,
+    "size": [
+      40.0,
+      40.0,
+      24.0
+    ]
+  }
+}
