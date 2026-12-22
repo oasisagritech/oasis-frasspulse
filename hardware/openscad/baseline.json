@@ -1,12 +1,22 @@
 {
-  "probe_holder": {
-    "volume": 6528.0,
-    "bed_area": 1223.5,
-    "overhang": 0.0,
-    "size": [
-      40.0,
-      40.0,
-      24.0
-    ]
-  }
+ "probe_holder": {
+  "volume": 6528.0,
+  "bed_area": 1223.5,
+  "overhang": 0.0,
+  "size": [
+   40.0,
+   40.0,
+   24.0
+  ]
+ },
+ "sensor_hood": {
+  "volume": 20546.6,
+  "bed_area": 1956.2,
+  "overhang": 76.8,
+  "size": [
+   70.7,
+   41.8,
+   35.0
+  ]
+ }
 }

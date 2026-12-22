@@ -18,7 +18,7 @@ FrassPulse logs the temperature inside a bin of black soldier fly frass (or comp
 
 ## Known limits
 - Alert thresholds in `core.py` are placeholders to be set from your own bins, not published limits.
-- The ammonia sensor type is not chosen; electrochemical and semiconductor sensors drift and need calibration against a reference.
+- The ammonia sensor chosen for the study kit is the DFRobot SEN0469 (electrochemical, 0 to 100 ppm). It has not been tested in a bin; electrochemical sensors drift and need checking against a reference.
 - Nothing here says what temperature or ammonia level is good for the larvae or the product.
 
 Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.

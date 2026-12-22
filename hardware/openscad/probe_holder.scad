@@ -29,4 +29,31 @@ module holder() {
     translate([0,0,-1]) cylinder(d=probe_d+0.3, h=lid_t+22, $fn=48);
   }
 }
-holder();
+// Sensor hood (added 2026-12-22) for the DFRobot SEN0469 ammonia sensor: board 37 x 32 mm, holes 30 x 25 mm
+// (maker's drawing). It screws over a 30 mm hole in the bin lid; the sensor faces down into the bin air.
+// The height of the sensor cell is not on the drawing: 25 mm is allowed, measure yours.
+in_x = 42; in_y = 37; wall = 2.4; post_h = 6; board_t = 1.6; cell = 25;
+hood_h = wall + post_h + board_t + cell;
+module hood() {      // as mounted: open end at z = 0
+  ox = in_x + 2*wall; oy = in_y + 2*wall;
+  difference() {
+    union() {
+      translate([-ox/2, -oy/2, 0]) cube([ox, oy, hood_h]);
+      for (s = [-1, 1]) scale([s, 1, 1]) translate([ox/2 - eps, 0, 0]) difference() {   // screw ears, sloped on top
+        translate([0, 7, 0]) rotate([90, 0, 0]) linear_extrude(height = 14) polygon([[0, 0], [12, 0], [12, 3], [0, 15]]);
+        translate([7, 0, -1]) cylinder(d = 4.5, h = 20, $fn = 24);
+      }
+    }
+    translate([-in_x/2, -in_y/2, -1]) cube([in_x, in_y, hood_h - wall + 1]);
+    for (x = [-12, 0, 12], s = [-1, 1]) translate([x - 1.5, s*(oy/2) - 5, 4]) cube([3, 10, 16]);   // vents
+    translate([-ox/2 - 1, -7, hood_h - wall - post_h - 4]) cube([wall + 2, 14, 4]);                 // cable slot
+  }
+  for (x = [-15, 15], y = [-12.5, 12.5]) translate([x, y, hood_h - wall - post_h]) difference() {
+    cylinder(d = 7, h = post_h + eps, $fn = 32);
+    translate([0, 0, -1]) cylinder(d = 2.6, h = post_h, $fn = 24);
+  }
+}
+part = "all";  // "all", "holder" or "hood"
+if (part == "holder") holder();
+if (part == "hood") translate([0, 0, hood_h]) rotate([180, 0, 0]) hood();   // printed top-down
+if (part == "all") { holder(); translate([55, 0, hood_h]) rotate([180, 0, 0]) hood(); }
