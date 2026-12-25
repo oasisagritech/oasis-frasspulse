@@ -1,7 +1,7 @@
-id,part,qty,notes,price_usd
-01,Raspberry Pi Zero 2 W or similar,1,logger,
-02,Waterproof temperature probe (e.g. DS18B20 type),1,check it tolerates the bin conditions,
-03,DFRobot SEN0469 Gravity electrochemical NH3 sensor,1,factory calibrated; 0-100 ppm; I2C; 15-90% RH non-condensing; DigiKey search listing on 2026-12-22,136.90
-04,Real-time clock module,1,so timestamps survive power loss,
-05,Power supply / battery pack,1,size to the logging interval,
-06,Enclosure (IP-rated),1,keep electronics out of the bin air,
+id,part,qty,notes,unit_usd_low,unit_usd_high,source
+01,Raspberry Pi Zero 2 W or similar,1,logger,15.00,19.00,https://raspberry.tips/en/raspberrypi-infos/raspberry-pi-prices-lifecycle
+02,Waterproof temperature probe (e.g. DS18B20 type),1,check it tolerates the bin conditions,9.95,9.95,https://www.adafruit.com/product/381
+03,DFRobot SEN0469 Gravity electrochemical NH3 sensor,1,factory calibrated; 0-100 ppm; I2C; 15-90% RH non-condensing; DigiKey search listing on 2026-12-22,136.90,136.90,https://www.digikey.com/en/products/result?keywords=SEN0469
+04,Real-time clock module,1,so timestamps survive power loss,17.50,17.50,https://www.adafruit.com/product/3013
+05,Power supply / battery pack,1,size to the logging interval,,,Local electronics shop; needs a quote
+06,Enclosure (IP-rated),1,keep electronics out of the bin air,9.95,19.95,https://www.adafruit.com/product/3931
