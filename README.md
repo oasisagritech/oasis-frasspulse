@@ -4,13 +4,13 @@
 
 FrassPulse logs the temperature inside a bin of black soldier fly frass (or compost) and the ammonia in the air above it, so a farmer can see when a bin is running hot or giving off a lot of ammonia.
 
-**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are given where a source was found; the power supply still needs a quote. The OpenSCAD file has not been rendered, sliced or printed.
+**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are given where a source was found; the power supply still needs a quote. The OpenSCAD file has been rendered but not sliced or printed.
 
 ## Contents
 - `src/frasspulse/core.py` - the calculation
 - `src/frasspulse/export.py` - writes the shared Oasis export format (checked by [oasis-discovery](https://github.com/oasisagritech/oasis-discovery))
 - `bom/parts_list.csv` - parts, with prices where a source was found
-- `hardware/openscad/probe_holder.scad` - editable mount, CAD drafted only
+- `hardware/openscad/probe_holder.scad` - editable mount, CAD rendered only
 - `hardware/wiring.md` - how the parts connect
 - `docs/FIELD_PROTOCOL.md` - how to run a first honest test
 - `tests/` - `pytest -q`
