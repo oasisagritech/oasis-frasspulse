@@ -2,6 +2,16 @@
 // CAD drafted. Rendered to STL; not sliced or printed. Check every dimension against the real part first.
 // Revision 3 (2026-12-18): 2.4 mm flange stiffened by four gussets that blend into the tube;
 // chamfered edges. Same bore, flange diameter, overall height and a closed (solid) flange.
+
+// ---------- material profile: https://oasisagritech.org/designs/print-guide/ ----------
+// Starting values, not print-tested. Export mating parts with the same profile.
+material_profile = "PLA_BENCH";  // "PLA_BENCH" (geometry as drawn) | "PETG_FIELD" | "ASA_FIELD"
+shrink_comp = -1;                // added size in percent; -1 = profile value (ASA 0.3, others 0)
+fit_clearance = -1;              // added radial clearance in mm on sliding and snap fits; -1 = profile value
+mat_shrink = shrink_comp >= 0 ? shrink_comp : material_profile == "ASA_FIELD" ? 0.3 : 0;
+mat_fit = fit_clearance >= 0 ? fit_clearance : material_profile == "ASA_FIELD" ? 0.2 : material_profile == "PETG_FIELD" ? 0.1 : 0;
+assert(material_profile == "PLA_BENCH" || material_profile == "PETG_FIELD" || material_profile == "ASA_FIELD", "unknown material_profile");
+module mat_scale() { scale((1 + mat_shrink / 100) * [1, 1, 1]) children(); }
 probe_d = 6;      // mm, probe stem diameter (measure yours)
 depth = 150;      // mm, probe length below the lid
 lid_t = 4;        // tube starts here, as before
@@ -26,7 +36,7 @@ module holder() {
         translate([40/2-3, 0, plate_t-eps]) cylinder(d=2.4, h=0.6, $fn=16);
       }
     }
-    translate([0,0,-1]) cylinder(d=probe_d+0.3, h=lid_t+22, $fn=48);
+    translate([0,0,-1]) cylinder(d=probe_d+0.3+2*mat_fit, h=lid_t+22, $fn=48);
   }
 }
 // Sensor hood (added 2026-12-22) for the DFRobot SEN0469 ammonia sensor: board 37 x 32 mm, holes 30 x 25 mm
@@ -54,6 +64,6 @@ module hood() {      // as mounted: open end at z = 0
   }
 }
 part = "all";  // "all", "holder" or "hood"
-if (part == "holder") holder();
-if (part == "hood") translate([0, 0, hood_h]) rotate([180, 0, 0]) hood();   // printed top-down
-if (part == "all") { holder(); translate([55, 0, hood_h]) rotate([180, 0, 0]) hood(); }
+mat_scale() if (part == "holder") holder();
+mat_scale() if (part == "hood") translate([0, 0, hood_h]) rotate([180, 0, 0]) hood();   // printed top-down
+mat_scale() if (part == "all") { holder(); translate([55, 0, hood_h]) rotate([180, 0, 0]) hood(); }

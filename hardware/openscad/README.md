@@ -13,6 +13,12 @@ Source: `probe_holder.scad` (OpenSCAD 2021.01 or later). Board and sensor sizes 
 
 **Revision 3 (2026-12-18):** the flange is a 2.4 mm closed web (was 4 mm) stiffened by four rounded gussets and a fillet that blend into the tube; chamfered bed edge, softened flange edge and tube top. The probe bore, flange diameter and overall height (which sets the probe depth) are unchanged. Volumes are solid volumes; actual filament depends on infill. Checks: `parts_check.json` with the Oasis parts checker (`tools/parts_check/parts_check.py` in the oasisagritech-site repo).
 
+## Printing
+
+- Stage 1, bench and demo: PLA+, indoors only. It softens at about 55–60 °C: never outdoors or in a barn, and never left in a parked vehicle or closed trunk in a warm climate.
+- Stage 2, field trial, once the geometry is settled: ASA for sun and barns, or PETG for shade. Set `material_profile` to `ASA_FIELD` or `PETG_FIELD` and export again; the STL files are `PLA_BENCH`.
+- Guide: https://oasisagritech.org/designs/print-guide/
+
 3D view: https://oasisagritech.org/designs/frasspulse/
 
 Licence: CERN-OHL-P-2.0 (hardware).
