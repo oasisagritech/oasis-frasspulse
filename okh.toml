@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "FrassPulse"
+repo = "https://github.com/oasisagritech/oasis-frasspulse"
+version = "0.2.0"
+release = "https://doi.org/10.5281/zenodo.24876737"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "A temperature probe in a black soldier fly frass or compost bin and an ammonia sensor above it, so a farmer can see when a bin runs hot or gives off a lot of ammonia. Stage: Concept (TRL 2). Literature basis, parts list and test protocol published; next milestone is a bench build. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24876737"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+bom = "bom/parts_list.csv"
+manufacturing-instructions = "hardware/wiring.md"
+user-manual = "docs/FIELD_PROTOCOL.md"
+source = ["hardware/openscad/probe_holder.scad"]
+
+[[image]]
+location = "hardware/openscad/preview.png"
+depicts = "Preview of the FrassPulse design"
+
+[[part]]
+name = "probe holder"
+tsdc = "3DP"
+source = "hardware/openscad/probe_holder.scad"
+export = ["hardware/openscad/stl/probe_holder.stl"]
+[part.outer-dimensions]
+width = 40.0
+depth = 40.0
+height = 24.0
+
+[[part]]
+name = "sensor hood"
+tsdc = "3DP"
+source = "hardware/openscad/probe_holder.scad"
+export = ["hardware/openscad/stl/sensor_hood.stl"]
+[part.outer-dimensions]
+width = 70.7
+depth = 41.8
+height = 35.0
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24876737"
+installation-guide = "README.md"
